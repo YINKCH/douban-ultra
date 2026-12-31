@@ -564,8 +564,8 @@
           <span class="dot"></span>
           <span>DOUBAN ULTRA · ISSUE 01 · DEC 31, 2026</span>
         </div>
-        <select class="issue-select" aria-label="期号归档切换" onchange="if(this.value) location.href=this.value">
-          <option value="vol-01-26-12-31.html" selected>VOL 01 · 26-12-31（本期）</option>
+        <select id="issue-select" class="issue-select" data-current="vol-01-26-12-31.html" aria-label="期号归档切换" onchange="if(this.value) location.href=this.value">
+          <option value="vol-01-26-12-31.html" selected>VOL 01 · 26-12-31（最新）</option>
         </select>
       </div>
 
@@ -578,7 +578,7 @@
             <span class="w-en">ULTRA</span>
           </div>
         </div>
-        <span class="cadence-note">WEEKLY EDITION · FRI 17:30</span>
+        <span class="cadence-note">WEEKLY EDITION · FRI–SUN</span>
       </div>
     </header>
 
@@ -900,6 +900,24 @@
         </div>
       </a>
     `).join('');
+
+    // Dynamically load all historical issues from issues.json so every page stays in sync
+    (function loadIssueArchive() {
+      const sel = document.getElementById('issue-select');
+      if (!sel) return;
+      const curFile = sel.dataset.current || 'vol-01-26-12-31.html';
+      fetch('issues.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !Array.isArray(data.issues) || !data.issues.length) return;
+          sel.innerHTML = data.issues.map((item, idx) => {
+            const suffix = idx === 0 ? '（最新）' : '';
+            const selected = item.file === curFile ? ' selected' : '';
+            return `<option value="${item.file}"${selected}>${item.label}${suffix}</option>`;
+          }).join('');
+        })
+        .catch(() => {});
+    })();
   </script>
 </body>
 </html>
