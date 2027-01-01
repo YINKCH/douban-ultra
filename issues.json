@@ -1,7 +1,15 @@
 {
   "latest_iso_week": "2026-W53",
-  "latest_vol": 1,
+  "latest_vol": 2,
   "issues": [
+    {
+      "vol": "VOL 02",
+      "iso_week": "2026-W53",
+      "date": "27-01-01",
+      "week_range": "01.01 — 01.07",
+      "file": "vol-02-27-01-01.html",
+      "label": "VOL 02 · 27-01-01"
+    },
     {
       "vol": "VOL 01",
       "iso_week": "2026-W53",

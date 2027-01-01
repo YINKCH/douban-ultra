@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>豆瓣 ULTRA · TIM'S TASTE — VOL 02</title>
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #131317;
+      --surface-hover: #1C1C22;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #F5F5F7;
+      --muted: #9E9EA9;
+      --apple-red: #FA243C;
+      --douban-green: #00B51D;
+      --imdb-gold: #F5C518;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Pantone-inspired muted luxury editorial accents */
+      --tone-film-bar: #B58242;
+      --tone-film-pill: rgba(154, 108, 52, 0.80);
+
+      --tone-series-bar: #4E6E8E;
+      --tone-series-pill: rgba(54, 80, 108, 0.84);
+
+      --tone-anime-bar: #7D5E87;
+      --tone-anime-pill: rgba(98, 72, 108, 0.84);
+
+      --tone-books-bar: #3E6D5B;
+      --tone-books-pill: rgba(46, 88, 72, 0.84);
+
+      --tone-music-bar: #C23B4B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+
+    /* ============================================================
+       HEADER — LOCKED SCHEME 06 (SWISS ARCHITECTURAL MICRO-CROWN)
+       ============================================================ */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-bottom: 30px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Row 1: Left Kicker + Far-Right Issue Switcher */
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 247, 0.70);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--apple-red);
+      box-shadow: 0 0 10px rgba(250, 36, 60, 0.78);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .issue-select {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+    }
+    .issue-select:hover { border-color: rgba(255, 255, 255, 0.36); }
+
+    /* Row 2: Scheme 06 Unified Brand Monolith (Left) + Weekly Stamp (Right) */
+    .masthead-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand-crown-lockup {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 12px;
+      line-height: 1;
+      user-select: none;
+    }
+    .brand-crown-lockup .w-cn {
+      font-size: clamp(36px, 4.8vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 0.92;
+      background: linear-gradient(180deg, #FFFFFF 15%, #B8B8C2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-crown-lockup .w-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .brand-crown-lockup .w-crown {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(212, 212, 216, 0.58);
+      padding-left: 2px;
+    }
+    .brand-crown-lockup .w-en {
+      font-family: "Helvetica Neue", -apple-system, sans-serif;
+      font-size: clamp(27px, 3.6vw, 34px);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      line-height: 0.90;
+      background: linear-gradient(135deg, #FFFFFF 0%, #CFCFD6 48%, #5A5A64 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cadence-note {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: rgba(161, 161, 170, 0.62);
+      text-transform: uppercase;
+      padding-bottom: 2px;
+    }
+
+    /* ============================================================
+       5 EDITORIAL SECTIONS (MUTED PANTONE LUXURY PALETTE)
+       ============================================================ */
+    .editorial-section {
+      margin-bottom: 64px;
+    }
+    .editorial-section:last-child {
+      margin-bottom: 0;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .sec-accent {
+      width: 3px;
+      height: 18px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+    .accent-movie { background: var(--tone-film-bar); }
+    .accent-tv    { background: var(--tone-series-bar); }
+    .accent-anime { background: var(--tone-anime-bar); }
+    .accent-book  { background: var(--tone-books-bar); }
+    .accent-music { background: var(--tone-music-bar); }
+
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .sec-en {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .sec-count {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: rgba(161, 161, 170, 0.65);
+    }
+
+    /* ============================================================
+       3-COLUMN SYMMETRIC POSTER GRID (1×3 PER CATEGORY)
+       ============================================================ */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .poster-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 495px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background-color: #16161B;
+      background-size: cover;
+      background-position: center top;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .poster-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+    }
+    .poster-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.60) 0%,
+        rgba(0, 0, 0, 0.10) 28%,
+        rgba(0, 0, 0, 0.62) 56%,
+        rgba(8, 8, 12, 0.94) 80%,
+        rgba(8, 8, 12, 0.98) 100%
+      );
+      z-index: 1;
+    }
+    .card-top, .card-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 18px 20px;
+    }
+    /* STRICT SINGLE-LINE TOP BAR (2-DESCRIPTOR LEFT + SCORE-ONLY RIGHT) */
+    .card-top {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cat-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F5F5F7;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cat-movie { background: var(--tone-film-pill); }
+    .cat-tv    { background: var(--tone-series-pill); }
+    .cat-anime { background: var(--tone-anime-pill); }
+    .cat-book  { background: var(--tone-books-pill); }
+
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .score-pill .sep {
+      opacity: 0.45;
+      margin: 0 4px;
+    }
+
+    .card-bottom {
+      padding-top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .en-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .cn-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .meta {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 500;
+    }
+    .blurb {
+      font-size: 13.5px;
+      color: rgba(245, 245, 247, 0.92);
+      line-height: 1.56;
+      margin-top: 2px;
+    }
+    .links-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .ext-btn:hover { opacity: 0.88; transform: scale(1.03); }
+    .btn-douban { background: var(--douban-green); color: #fff; }
+    .btn-imdb   { background: var(--imdb-gold); color: #111; }
+
+    /* ============================================================
+       05 MUSIC — ARCHITECTURAL HEADER HARMONIZED WITH 01–04
+       ============================================================ */
+    .week-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: rgba(245, 245, 247, 0.72);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-left: 4px;
+    }
+    .am-right-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px 5px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .am-mini-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #FB5C74 0%, #FA233B 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(250, 35, 59, 0.35);
+      flex-shrink: 0;
+    }
+    .am-mini-icon svg {
+      width: 15px;
+      height: 15px;
+      fill: #FFFFFF;
+    }
+    .am-right-text {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(245, 245, 247, 0.80);
+    }
+    .am-right-text .am-sep {
+      color: rgba(161, 161, 170, 0.45);
+      margin: 0 6px;
+    }
+    .am-right-text .am-count {
+      color: var(--muted);
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .album-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      text-decoration: none;
+      color: #FFFFFF;
+      background-color: #16161B;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.48);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+    .album-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(250, 36, 60, 0.55);
+      box-shadow: 0 28px 56px rgba(0, 0, 0, 0.68);
+    }
+    .album-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.52) 0%,
+        rgba(0, 0, 0, 0.04) 28%,
+        rgba(0, 0, 0, 0.08) 54%,
+        rgba(8, 8, 12, 0.84) 80%,
+        rgba(8, 8, 12, 0.96) 100%
+      );
+      z-index: 1;
+    }
+    .album-top, .album-bottom {
+      position: relative;
+      z-index: 2;
+    }
+    .album-top {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .album-meta-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #F5F5F7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .album-meta-pill .dot-sep {
+      opacity: 0.5;
+      margin: 0 4px;
+    }
+    .album-meta-pill .hi {
+      color: #FF7587;
+    }
+    .play-chip {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--apple-red);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(250, 36, 60, 0.38);
+    }
+    .album-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .album-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .album-artist {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 960px) {
+      .poster-grid, .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    }
+    @media (max-width: 620px) {
+      .container { padding: 26px 16px 68px; }
+      .poster-grid, .album-grid { grid-template-columns: 1fr; }
+      .poster-card { min-height: 455px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <!-- Row 1: Left Kicker + Far-Right Issue Switcher -->
+      <div class="masthead-top">
+        <div class="kicker">
+          <span class="dot"></span>
+          <span>DOUBAN ULTRA · ISSUE 02 · JAN 01, 2027</span>
+        </div>
+        <select id="issue-select" class="issue-select" data-current="vol-02-27-01-01.html" aria-label="期号归档切换" onchange="if(this.value) location.href=this.value">
+          <option value="vol-02-27-01-01.html" selected>VOL 02 · 27-01-01（最新）</option>
+          <option value="vol-01-26-12-31.html">VOL 01 · 26-12-31</option>
+        </select>
+      </div>
+
+      <!-- Row 2: Locked Scheme 06 Swiss Architectural Crown Monolith + Weekly Stamp -->
+      <div class="masthead-main">
+        <div class="brand-crown-lockup" aria-label="豆瓣 ULTRA — TIM'S TASTE">
+          <span class="w-cn">豆瓣</span>
+          <div class="w-stack">
+            <span class="w-crown">TIM'S TASTE</span>
+            <span class="w-en">ULTRA</span>
+          </div>
+        </div>
+        <span class="cadence-note">WEEKLY EDITION · FRI–SUN</span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         01 · FILM 电影（3 部 — 赭金琥珀 Pantone Ochre）
+         ============================================================ -->
+    <section class="editorial-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="sec-num">01</span>
+          <span class="sec-accent accent-movie"></span>
+          <h2>电影 <span class="sec-en">FILM</span></h2>
+        </div>
+        <span class="sec-count">3 PICKS</span>
+      </div>
+
+      <div class="poster-grid">
+        <article class="poster-card" style="background-image: url('assets/v2_sinners.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-movie">新片 · 2025</span>
+            <span class="score-pill">豆瓣 7.7<span class="sep">/</span>IMDb 8.1</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">SINNERS · 2025</div>
+            <h3 class="cn-title">罪人</h3>
+            <div class="meta">瑞恩·库格勒｜迈克尔·B·乔丹 / 海莉·斯坦菲尔德</div>
+            <p class="blurb">1932 年密西西比蓝调暗夜里的类型奇观，迈克尔·B·乔丹一人分饰双胞胎，节奏紧凑高能，Ludwig Göransson 配乐炸裂。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/36742579/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt31193180/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_handmaiden.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-movie">禁忌 · 2016</span>
+            <span class="score-pill">豆瓣 8.6<span class="sep">/</span>IMDb 8.1</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">THE HANDMAIDEN · 2016</div>
+            <h3 class="cn-title">小姐</h3>
+            <div class="meta">朴赞郁｜金敏喜 / 金泰梨 / 河正宇</div>
+            <p class="blurb">三重视角层层反转的华丽情欲骗局，朴赞郁把大尺度张力、精密叙事与东方宅邸摄影美学推到了极致。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/25977027/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt4016934/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_no_country.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-movie">奥斯卡 · 2007</span>
+            <span class="score-pill">豆瓣 8.4<span class="sep">/</span>IMDb 8.2</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">NO COUNTRY FOR OLD MEN · 2007</div>
+            <h3 class="cn-title">老无所依</h3>
+            <div class="meta">科恩兄弟｜哈维尔·巴登 / 汤米·李·琼斯</div>
+            <p class="blurb">几乎全程无配乐的德州荒漠猫鼠追杀，122 分钟零废戏，哈维尔·巴登的硬币杀手贡献了影史级压迫感。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/1857099/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt0477348/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 · SERIES 剧集（3 部 — 暗岩灰蓝 Pantone Slate Steel Blue）
+         ============================================================ -->
+    <section class="editorial-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="sec-num">02</span>
+          <span class="sec-accent accent-tv"></span>
+          <h2>剧集 <span class="sec-en">SERIES</span></h2>
+        </div>
+        <span class="sec-count">3 PICKS</span>
+      </div>
+
+      <div class="poster-grid">
+        <article class="poster-card" style="background-image: url('assets/v2_andor.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-tv">谍战科幻 · 2022</span>
+            <span class="score-pill">豆瓣 9.0<span class="sep">/</span>IMDb 8.6</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">ANDOR · DISNEY+ · 2022–2025</div>
+            <h3 class="cn-title">安多 第一季</h3>
+            <div class="meta">托尼·吉尔罗伊｜迭戈·卢纳 / 斯特兰·斯卡斯加德</div>
+            <p class="blurb">《谍影重重》编剧操刀，剥离童话滤镜，把星战拍成冷峻克制的政治谍战与越狱史诗，两季已封神完结。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/30376895/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt9253284/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_penguin.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-tv">黑帮崛起 · 2024</span>
+            <span class="score-pill">豆瓣 8.6<span class="sep">/</span>IMDb 8.6</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">THE PENGUIN · HBO · 2024</div>
+            <h3 class="cn-title">企鹅人</h3>
+            <div class="meta">科林·法瑞尔 / 克里斯汀·米利欧缇｜犯罪 / 黑帮</div>
+            <p class="blurb">HBO 八集限定剧，科林·法瑞尔毁容式演技封神：毫无超英套路的哥谭底层黑帮狠辣上位史，节奏极爽。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/35604181/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt15474916/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_mindhunter.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-tv">心理犯罪 · 2017</span>
+            <span class="score-pill">豆瓣 9.0<span class="sep">/</span>IMDb 8.6</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">MINDHUNTER · NETFLIX · SEASON 1</div>
+            <h3 class="cn-title">心灵猎人 第一季</h3>
+            <div class="meta">大卫·芬奇｜乔纳森·格罗夫 / 霍特·麦克卡兰尼</div>
+            <p class="blurb">大卫·芬奇亲自掌镜，聚焦 70 年代 FBI 探员深入监狱直面连环杀手的心理博弈，冷冽质感直逼《七宗罪》。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/26691486/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt5290382/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 · ANIME 动漫（3 部 — 烟熏梅紫 Pantone Smoked Plum）
+         ============================================================ -->
+    <section class="editorial-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="sec-num">03</span>
+          <span class="sec-accent accent-anime"></span>
+          <h2>动漫 <span class="sec-en">ANIME</span></h2>
+        </div>
+        <span class="sec-count">3 PICKS</span>
+      </div>
+
+      <div class="poster-grid">
+        <article class="poster-card" style="background-image: url('assets/v2_arcane.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-anime">番剧 · 2021</span>
+            <span class="score-pill">豆瓣 9.0<span class="sep">/</span>IMDb 9.0</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">ARCANE · NETFLIX · 2021–2024</div>
+            <h3 class="cn-title">双城之战 第一季</h3>
+            <div class="meta">Fortiche 工作室｜赛博朋克 / 悲剧美学</div>
+            <p class="blurb">每一帧都像手绘油画的顶级现代动画工业标杆：上城与底城的阶级撕裂、双生姐妹宿命与炸裂配乐全线拉满。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/34867871/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt11126994/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_blue_eye.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-anime">番剧 · 2023</span>
+            <span class="score-pill">豆瓣 8.7<span class="sep">/</span>IMDb 8.7</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">BLUE EYE SAMURAI · NETFLIX · 2023</div>
+            <h3 class="cn-title">蓝眼武士 第一季</h3>
+            <div class="meta">迈克尔·格林｜R 级复仇 / 动作美学</div>
+            <p class="blurb">江户锁国背景下的高烈度 R 级复仇动作爽番：凌厉分镜、大尺度张力与冷酷刀锋美学，堪比动画版《杀死比尔》。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/35524249/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt13399948/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_spider_verse.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-anime">剧场版 · 2023</span>
+            <span class="score-pill">豆瓣 8.5<span class="sep">/</span>IMDb 8.7</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">SPIDER-MAN: ACROSS THE SPIDER-VERSE</div>
+            <h3 class="cn-title">蜘蛛侠：纵横宇宙</h3>
+            <div class="meta">乔伊姆·多斯·桑托斯｜科幻 / 动作 · Metro Boomin 配乐</div>
+            <p class="blurb">全面进化的现代动画视听天花板：六种绘画风格同框碰撞，配乐由 Metro Boomin 操刀，酷到移不开眼。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://movie.douban.com/subject/30391186/" target="_blank" rel="noopener">豆瓣 ↗</a>
+              <a class="ext-btn btn-imdb" href="https://www.imdb.com/title/tt9362722/" target="_blank" rel="noopener">IMDb ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 · BOOKS 图书（3 本 — 英伦深苔绿 Pantone Deep Moss）
+         ============================================================ -->
+    <section class="editorial-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="sec-num">04</span>
+          <span class="sec-accent accent-book"></span>
+          <h2>图书 <span class="sec-en">BOOKS</span></h2>
+        </div>
+        <span class="sec-count">3 PICKS</span>
+      </div>
+
+      <div class="poster-grid">
+        <article class="poster-card" style="background-image: url('assets/v2_art_possibility.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-book">政治 · 2022</span>
+            <span class="score-pill">豆瓣 9.1</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">THE ART OF THE POSSIBLE · 2022</div>
+            <h3 class="cn-title">可能性的艺术</h3>
+            <div class="meta">刘瑜｜比较政治学 30 讲 · 现代国家与秩序</div>
+            <p class="blurb">锋利通透、绝不掉书袋的比较政治学入门：用国家能力与民主问责双坐标，带你在全球视野里看懂制度演化。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://book.douban.com/subject/35819419/" target="_blank" rel="noopener">豆瓣 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_chip_war.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-book">科技史 · 2023</span>
+            <span class="score-pill">豆瓣 8.3</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">CHIP WAR · 2023</div>
+            <h3 class="cn-title">芯片战争</h3>
+            <div class="meta">[美] 克里斯·米勒｜世界最关键技术的争夺战</div>
+            <p class="blurb">把半导体七十年技术演进与大国地缘博弈写得像硬核商业谍战片，读完秒懂光刻机、台积电与现代算力霸权。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://book.douban.com/subject/36350632/" target="_blank" rel="noopener">豆瓣 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-card" style="background-image: url('assets/v2_money_games.jpg');">
+          <div class="card-top">
+            <span class="cat-pill cat-book">商业 · 2022</span>
+            <span class="score-pill">豆瓣 9.1</span>
+          </div>
+          <div class="card-bottom">
+            <div class="en-title">MONEY GAMES · 2022</div>
+            <h3 class="cn-title">金钱博弈</h3>
+            <div class="meta">单伟建｜亚洲金融危机跨境并购实录</div>
+            <p class="blurb">亲历者口述新桥资本在 1998 金融危机收购韩国第一银行的拉锯谈判，惊心动魄的顶级 PE 商战与权力博弈。</p>
+            <div class="links-row">
+              <a class="ext-btn btn-douban" href="https://book.douban.com/subject/35902211/" target="_blank" rel="noopener">豆瓣 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 · MUSIC 本周歌单（9 首 — 3×3 正方形专辑海报墙）
+         ============================================================ -->
+    <section class="editorial-section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="sec-num">05</span>
+          <span class="sec-accent accent-music"></span>
+          <h2>本周歌单 <span class="sec-en">PLAYLIST</span></h2>
+          <span class="week-pill">01.01 — 01.07</span>
+        </div>
+
+        <div class="am-right-badge" aria-label="Apple Music 中国区 · 9 TRACKS">
+          <div class="am-mini-icon" aria-hidden="true">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <path d="M77.5 14.5L36.5 22.8C33.8 23.4 31.8 25.8 31.8 28.6V67.8C29.4 66.5 26.5 66 23.4 66.6C17.2 67.8 13.1 73.1 14.2 78.6C15.3 84.1 21.3 87.6 27.5 86.4C33.1 85.3 37.2 80.8 37.2 75.7V41.6L72.2 34.5V60.2C69.8 58.9 66.9 58.4 63.8 59C57.6 60.2 53.5 65.5 54.6 71C55.7 76.5 61.7 80 67.9 78.8C73.5 77.7 77.6 73.2 77.6 68.1V19.2C77.6 16.5 77.5 14.5 77.5 14.5Z"/>
+            </svg>
+          </div>
+          <span class="am-right-text">APPLE MUSIC<span class="am-sep">·</span><span class="am-count">9 TRACKS</span></span>
+        </div>
+      </div>
+
+      <div class="album-grid" id="album-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    const tracks = [
+      { title: "Open Hearts", artist: "The Weeknd", genre: "暗夜合成器", year: "2025", badge: "年度新声", cover: "assets/albums/v2_track_01.jpg", url: "music://music.apple.com/cn/album/open-hearts/1793654348?i=1793654358" },
+      { title: "怪獣", artist: "サカナクション (鱼韵)", genre: "日系电子", year: "2025", badge: "现象新作", cover: "assets/albums/v2_track_02.jpg", url: "music://music.apple.com/cn/album/kaiju/1795905599?i=1795905600" },
+      { title: "No One Noticed", artist: "The Marías", genre: "梦幻迷幻", year: "2024", badge: "口碑热单", cover: "assets/albums/v2_track_03.jpg", url: "music://music.apple.com/cn/album/no-one-noticed/1733730985?i=1733731157" },
+      { title: "普渡众生", artist: "林家谦", genre: "粤语治愈", year: "2024", badge: "年度口碑", cover: "assets/albums/v2_track_04.jpg", url: "music://music.apple.com/cn/album/%E6%99%AE%E6%B8%A1%E4%BC%97%E7%94%9F-%E7%A0%B4-%E5%9C%B0%E7%8B%B1-the-last-dance-%E7%94%B5%E5%BD%B1%E4%B8%BB%E9%A2%98%E6%9B%B2/6839021403?i=6839021407" },
+      { title: "Exit Music (For a Film)", artist: "Radiohead", genre: "暗黑摇滚", year: "1997", badge: "黑镜名曲", cover: "assets/albums/v2_track_05.jpg", url: "music://music.apple.com/cn/album/exit-music-for-a-film-remastered/1239489060?i=1239489065" },
+      { title: "Nightcall", artist: "Kavinsky", genre: "Synthwave", year: "2010", badge: "霓虹夜驾", cover: "assets/albums/v2_track_06.jpg", url: "music://music.apple.com/cn/album/nightcall/1442447952?i=1442447970" },
+      { title: "Glory Box", artist: "Portishead", genre: "Trip-Hop", year: "1994", badge: "迷离经典", cover: "assets/albums/v2_track_07.jpg", url: "music://music.apple.com/cn/album/glory-box/1440653096?i=1440653206" },
+      { title: "Wait", artist: "M83", genre: "梦幻电子", year: "2011", badge: "电影氛围", cover: "assets/albums/v2_track_08.jpg", url: "music://music.apple.com/cn/album/wait/1674216738?i=1674217581" },
+      { title: "枯荣", artist: "林忆莲", genre: "粤语艺术", year: "2012", badge: "暗涌遗珠", cover: "assets/albums/v2_track_09.jpg", url: "music://music.apple.com/cn/album/%E6%9E%AF%E8%8D%A3/1541919859?i=1541919870" }
+    ];
+
+    document.getElementById('album-grid').innerHTML = tracks.map(t => `
+      <a class="album-card" href="${t.url}" style="background-image: url('${t.cover}');">
+        <div class="album-top">
+          <span class="album-meta-pill">
+            <span>${t.genre}</span><span class="dot-sep">·</span><span>${t.year}</span><span class="dot-sep">·</span><span class="hi">${t.badge}</span>
+          </span>
+          <span class="play-chip">打开 ↗</span>
+        </div>
+        <div class="album-bottom">
+          <div class="album-title">${t.title}</div>
+          <div class="album-artist">${t.artist}</div>
+        </div>
+      </a>
+    `).join('');
+
+    // Dynamically load all historical issues from issues.json so every page stays in sync
+    (function loadIssueArchive() {
+      const sel = document.getElementById('issue-select');
+      if (!sel) return;
+      const curFile = sel.dataset.current || 'vol-02-27-01-01.html';
+      fetch('issues.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !Array.isArray(data.issues) || !data.issues.length) return;
+          sel.innerHTML = data.issues.map((item, idx) => {
+            const suffix = idx === 0 ? '（最新）' : '';
+            const selected = item.file === curFile ? ' selected' : '';
+            return `<option value="${item.file}"${selected}>${item.label}${suffix}</option>`;
+          }).join('');
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>
